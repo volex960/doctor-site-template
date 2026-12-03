@@ -55,3 +55,15 @@ footer .small{font-size:12px;opacity:.7}
  .dock{display:none}body{padding-bottom:0}
 }
 .pow a{display:inline-block;margin:6px 0;padding:8px 16px;border:1px solid #ffffff40;border-radius:99px;color:#fff;text-decoration:none;font-size:14px}
+
+.hero{padding-bottom:44px}
+.btn{border-radius:99px}
+.stats{max-width:880px;margin:-26px auto 0;padding:0 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:2}
+.st{background:#fff;border:1px solid #e3eaec;border-radius:16px;padding:12px 6px;text-align:center;box-shadow:0 8px 24px rgba(15,60,70,.12);color:var(--c);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.st b{color:var(--ink);font-size:16px;line-height:1.3}.st span{color:var(--mut);font-size:12px}
+.svc{display:flex;gap:14px;align-items:center}
+.ic{flex:none;width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);display:grid;place-items:center;font-style:normal}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--c);color:#fff;border-radius:99px;padding:8px 18px 8px 10px;font-weight:700;box-shadow:0 8px 20px rgba(15,118,110,.3)}
+.pill:empty{display:none}.pill .ic{background:#ffffff2e;color:#fff;width:36px;height:36px;border-radius:50%}
+.pill .ic svg{width:20px;height:20px}
+section{padding:26px 0}
