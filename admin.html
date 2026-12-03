@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تعديل بيانات موقعك</title><link rel="stylesheet" href="style.css">
+<style>body{padding-bottom:30px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}pre{background:#0f1c22;color:#d7e8ee;padding:12px;border-radius:10px;overflow:auto;direction:ltr;text-align:left;max-height:240px;font-size:12px}ol li{margin-bottom:6px}.mini{display:flex;gap:8px;margin-bottom:8px}.mini input{margin:0}</style></head>
+<body>
+<header class="top"><a class="brand" href="index.html">رجوع للموقع</a><span>تعديل بياناتك</span></header>
+<main>
+<section><h2>عدّل بياناتك</h2>
+<p class="note">هنا بتكتب بياناتك وتطلعلك ملف <b>data.js</b> جاهز. مفيش حاجة بتتبعت لأي حد: كل ده بيتم في متصفحك.</p>
+<form id="f" class="card" autocomplete="off">
+<label>الاسم<input name="name"></label>
+<label>اللقب العلمي<input name="title"></label>
+<div class="row2"><label>التخصص<input name="specialty"></label><label>اللون<input name="color" type="color" style="height:46px;padding:2px"></label></div>
+<label>جملة تعريفية<input name="tagline"></label>
+<label>نبذة عنك<textarea name="about" rows="4"></textarea></label>
+<label>اسم ملف الصورة (ارفعها جنب data.js، مثال photo.jpg)<input name="photo" dir="ltr"></label>
+<label>العيادة والعنوان<input name="clinic"></label>
+<label>رابط الخريطة<input name="map" dir="ltr"></label>
+<div class="row2"><label>رقم الموبايل<input name="phone" dir="ltr" type="tel"></label><label>واتساب بكود الدولة (20...)<input name="whatsapp" dir="ltr" type="tel"></label></div>
+<label>سعر الكشف<input name="fee"></label>
+<h2 style="margin-top:18px">الخدمات</h2><div id="svc"></div><button class="btn ghost" type="button" id="addS" style="color:var(--c);border-color:var(--c)">+ خدمة</button>
+<h2 style="margin-top:18px">المواعيد</h2><div id="hrs"></div>
+</form></section>
+<section><h2>الملف الجاهز</h2>
+<pre id="out"></pre>
+<div class="cta" style="margin:10px 0"><button class="btn primary" id="copy" style="background:var(--c);color:#fff">انسخ</button><button class="btn ghost" id="dl" style="color:var(--c);border-color:var(--c)">نزّل data.js</button></div>
+<ol><li>افتح مستودع موقعك على GitHub.</li><li>افتح ملف <b>data.js</b> واضغط أيقونة القلم.</li><li>امسح المحتوى والصق اللي نسخته، واضغط Commit changes.</li><li>الموقع بيتحدث خلال دقيقة أو اتنين.</li></ol></section>
+</main>
+<script src="data.js"></script>
+<script>
+var D = JSON.parse(JSON.stringify(window.DOCTOR)), f = document.getElementById('f'), out = document.getElementById('out');
+['name','title','specialty','color','tagline','about','photo','clinic','map','phone','whatsapp','fee'].forEach(function(k){ f[k].value = D[k] || ''; f[k].addEventListener('input', render); });
+function rows(box, arr, a, b, ph){ box.innerHTML=''; arr.forEach(function(r,i){ var d=document.createElement('div'); d.className='mini';
+ [a,b].forEach(function(k,j){ var inp=document.createElement('input'); inp.value=r[k]||''; inp.placeholder=ph[j]; inp.addEventListener('input',function(){ r[k]=inp.value; render(); }); d.appendChild(inp); });
+ if (box.id==='svc'){ var x=document.createElement('button'); x.type='button'; x.textContent='×'; x.className='btn ghost'; x.style.cssText='min-width:44px;padding:0;color:#b91c1c;border-color:#b91c1c'; x.onclick=function(){ arr.splice(i,1); rows(box,arr,a,b,ph); render(); }; d.appendChild(x); }
+ box.appendChild(d); }); }
+rows(document.getElementById('svc'), D.services, 't','d',['اسم الخدمة','وصف قصير']);
+rows(document.getElementById('hrs'), D.hours, 'd','h',['اليوم','الساعات أو مغلق']);
+document.getElementById('addS').onclick=function(){ D.services.push({t:'',d:''}); rows(document.getElementById('svc'),D.services,'t','d',['اسم الخدمة','وصف قصير']); render(); };
+function render(){ ['name','title','specialty','color','tagline','about','photo','clinic','map','phone','whatsapp','fee'].forEach(function(k){ D[k]=f[k].value; }); D.demo=false;
+ out.textContent = '// بيانات الطبيب\nwindow.DOCTOR = ' + JSON.stringify(D, null, 2) + ';\n'; }
+render();
+document.getElementById('copy').onclick=function(){ navigator.clipboard.writeText(out.textContent); this.textContent='تم النسخ'; };
+document.getElementById('dl').onclick=function(){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([out.textContent],{type:'text/javascript'})); a.download='data.js'; a.click(); };
+</script></body></html>
