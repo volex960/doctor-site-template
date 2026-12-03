@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موقع الطبيب</title>
+<meta name="theme-color" content="#0f766e">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="demoBar" class="demo" hidden>نموذج تجريبي: الاسم والأرقام وهمية. ده شكل موقعك لما بياناتك تتحط.</div>
+<header class="top">
+  <a class="brand" href="#top" id="brand"></a>
+  <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav id="nav">
+    <a href="#about">عن الدكتور</a>
+    <a href="#services">الخدمات</a>
+    <a href="#hours">المواعيد</a>
+    <a href="#book">احجز</a>
+    <a href="#contact">العنوان</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div class="avatar" id="avatar"></div>
+    <div>
+      <span class="chip" id="spec"></span>
+      <h1 id="name"></h1>
+      <p class="title" id="title"></p>
+      <p class="tag" id="tagline"></p>
+      <div class="cta">
+        <a class="btn primary" id="callBtn">اتصل الآن</a>
+        <a class="btn wa" id="waBtn" target="_blank" rel="noopener">واتساب</a>
+        <a class="btn ghost" href="#book">احجز موعد</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section id="about"><h2>عن الدكتور</h2><p id="about-t"></p><p class="fee" id="fee"></p></section>
+  <section id="services"><h2>الخدمات</h2><div class="grid" id="svc"></div></section>
+  <section id="hours"><h2>مواعيد العيادة</h2><table id="hrs"></table></section>
+  <section id="book">
+    <h2>احجز موعد</h2>
+    <form id="bookForm" class="card">
+      <label>اسم المريض<input name="n" required autocomplete="name"></label>
+      <label>رقم الموبايل<input name="p" type="tel" inputmode="tel" required autocomplete="tel"></label>
+      <label>اليوم المفضل<select name="d" id="dayPick"></select></label>
+      <label>سبب الزيارة (اختياري)<textarea name="r" rows="2"></textarea></label>
+      <button class="btn primary" type="submit">ابعت طلب الحجز على واتساب</button>
+      <p class="note">الطلب بيتفتح كرسالة واتساب جاهزة لرقم الدكتور وانت اللي بتبعتها. الحجز بيتأكد برد العيادة، مفيش نظام حجز آلي.</p>
+    </form>
+  </section>
+  <section id="contact">
+    <h2>العنوان والتواصل</h2>
+    <div class="card">
+      <p id="addr"></p>
+      <p><a id="phoneLink"></a></p>
+      <a class="btn ghost" id="mapBtn" target="_blank" rel="noopener">افتح الخريطة</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p id="foot"></p>
+  <p class="pow"><a href="https://volex960.github.io/kfr-zayat-med/" target="_blank" rel="noopener">موقعك من دليل كفر الزيات الطبي <b>&larr; الدليل</b></a></p>
+  <p class="small">الموقع ده بيعرض بيانات الدكتور ده بس. المعلومات هنا للتعريف ومش بديل عن الكشف.</p>
+</footer>
+<nav class="dock">
+  <a id="dockCall">اتصال</a><a id="dockWa" target="_blank" rel="noopener">واتساب</a><a href="#book">حجز</a>
+</nav>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
